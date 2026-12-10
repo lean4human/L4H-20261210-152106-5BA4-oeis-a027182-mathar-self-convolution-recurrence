@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-152106-5BA4-oeis-a027182-mathar-self-convolution-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For integers $n\\ge 0$ and $0\\le k\\le n$, define the four-diamondized Pascal array of OEIS A027170 by\n$$\n\\begin{aligned}\nt(n,k)&=\\binom{n+2}{k+1}+\\binom{n+1}{k}+\\binom{n+1}{k+1}+\\binom{n}{k},\\\\\nT(n,k)&=t(n,k)-t(0,0)+1.\n\\end{aligned}\n$$\nFor each $n\\ge 1$, take the central coefficient of the square of the row polynomial to obtain the self-convolution sequence of OEIS A027182.\n$$\ng_n(X)=\\sum_{k=0}^{n}T(n,k)X^k\\in\\mathbb N[X],\n\\qquad a_n=[X^n]\\,g_n(X)^2.\n$$\nProve that for every integer $n\\ge 6$,\n$$\n\\begin{aligned}\n&2(n+2)a_n+(-17n-23)a_{n-1}+(47n+36)a_{n-2}\\\\\n&\\quad+2(-22n-17)a_{n-3}+4(-n+20)a_{n-4}\\\\\n&\\quad+8(2n-9)a_{n-5}+24(12n-47)=0.\n\\end{aligned}\n$$",
+          "title": "Mathar’s recurrence conjecture for the self-convolution of four-diamondized Pascal rows",
+          "value": "The recurrence determines the central coefficients of the squared row polynomials from the first five terms of A027182."
+        },
+        "zh": {
+          "statement": "对整数 $n\\ge 0$ 和 $0\\le k\\le n$，定义 OEIS A027170 给出的帕斯卡三角形四菱形化数组\n$$\n\\begin{aligned}\nt(n,k)&=\\binom{n+2}{k+1}+\\binom{n+1}{k}+\\binom{n+1}{k+1}+\\binom{n}{k},\\\\\nT(n,k)&=t(n,k)-t(0,0)+1.\n\\end{aligned}\n$$\n对每个 $n\\ge 1$，取第 $n$ 行多项式平方的中心系数，得到 OEIS A027182 的自卷积数列。\n$$\ng_n(X)=\\sum_{k=0}^{n}T(n,k)X^k\\in\\mathbb N[X],\n\\qquad a_n=[X^n]\\,g_n(X)^2.\n$$\n证明对每个整数 $n\\ge 6$，都有\n$$\n\\begin{aligned}\n&2(n+2)a_n+(-17n-23)a_{n-1}+(47n+36)a_{n-2}\\\\\n&\\quad+2(-22n-17)a_{n-3}+4(-n+20)a_{n-4}\\\\\n&\\quad+8(2n-9)a_{n-5}+24(12n-47)=0.\n\\end{aligned}\n$$",
+          "title": "Mathar 关于四菱形化帕斯卡三角形各行自卷积的递推猜想",
+          "value": "这条递推式用 A027182 的前五项确定此后各行多项式平方的中心系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "A027182, revision 8, FORMULA, the line beginning “Conjecture: D-finite with recurrence” and signed R. J. Mathar on May 6, 2026. COMMENTS defines the central coefficient of the squared row polynomial. OFFSET starts the sequence at 1.",
+        "path": "README.md",
+        "prior_credit": "Clark Kimberling supplied the array and the self-convolution sequence. R. J. Mathar specified the row polynomial and proposed the recurrence. The Trureturing declaration MatharA027182SelfConvolution.result proves it for every natural index $n\\ge 6$.",
+        "revision": "48b3b03569af8bd975cb87e2da029cfc5d31bed1",
+        "sha256": "15571a78a9938be6c25719553bf2e5bec1076db3863d2a0ceb7747c2525e1afc"
+      },
+      "state": "preparing",
+      "target_digest": "d2e4ac0cd71ffd478d085c342c6019fb6f72bc5e874e5357f5310152ee3d40c3"
+    }
+  }
 }
