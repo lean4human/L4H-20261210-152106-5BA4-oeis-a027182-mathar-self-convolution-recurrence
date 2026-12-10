@@ -24,6 +24,30 @@
           "value": "这条递推式用 A027182 的前五项确定此后各行多项式平方的中心系数。"
         }
       },
+      "review": {
+        "boundary_cases": "A row at zero is defined, and a(0)=1 is a total extension. The original sequence begins at one. The lower guard six ensures n−5≥1, so truncation of natural index subtraction has no effect.",
+        "correspondence": {
+          "conclusion": "The equality to zero retains all six signed coefficients, their corresponding lags and the affine forcing term, with each natural value cast to the integers.",
+          "correspondence": "The exact frozen manuscript expressions and Lean fragments are aligned by seven source clauses. The same definitions and guard occur in the known fixed upstream claim.",
+          "definitions": "The four binomial terms, normalized entry T, inclusive polynomial sum and central coefficient of the square are preserved literally in the Lean definitions.",
+          "hypotheses": "Natural row and column indices encode the triangular integer domain. The recurrence requires n≥6, which follows from the sequence offset 1 and the maximum lag 5.",
+          "reviewer": "site-review-x7q1AQYHKXj6FcZpN1mC4Z6lWiOXX7m-az0l922xy5Y",
+          "scope": "The source conjecture specifies the explicit recurrence. This target formalizes that recurrence, which supplies the D-finiteness content for the sequence. The separately mentioned minimal order, parameterized families and API integration are later archive follow-up directions.",
+          "source_statement": "OEIS A027182 revision 8, FORMULA line 241, gives the recurrence conjecture dated May 6, 2026. COMMENTS line 200 and OFFSET line 184 define the sequence and its range. A027170 revision 32 defines the array."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses Nat.choose, finite sums and Polynomial operations. It has no dependency on the truth of the conjecture. The cited proof imports the fixed Trureturing module.",
+        "domains": "Use natural numbers for row and column indices and coefficients of g, with ℤ for the signed recurrence. Finset.range (n + 1) includes both row endpoints.",
+        "evidence": {
+          "audit_sha256": "4219208322e998f6c2ef6030814eef15c2e53d51b1e037070992ca06d31d9b84",
+          "owner_pull_request": 1,
+          "proposal_sha256": "030d79e6b456d42fb63ef551fc3464d20031da9a60510b40733dd34c9db486a0"
+        },
+        "nonvacuity": "Every n≥6 is a permitted index of the fixed sequence. The row construction is total and the leading coefficient is nonzero for every such n.",
+        "preparer": "site-publication-48b3b03569af8bd975cb87e2da029cfc5d31bed1",
+        "reviewer": "site-review-x7q1AQYHKXj6FcZpN1mC4Z6lWiOXX7m-az0l922xy5Y",
+        "source_sha256": "15571a78a9938be6c25719553bf2e5bec1076db3863d2a0ceb7747c2525e1afc",
+        "target_digest": "d2e4ac0cd71ffd478d085c342c6019fb6f72bc5e874e5357f5310152ee3d40c3"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "48b3b03569af8bd975cb87e2da029cfc5d31bed1",
         "sha256": "15571a78a9938be6c25719553bf2e5bec1076db3863d2a0ceb7747c2525e1afc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d2e4ac0cd71ffd478d085c342c6019fb6f72bc5e874e5357f5310152ee3d40c3"
     }
   }
