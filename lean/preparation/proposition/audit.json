@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=0 the range contains just k=0. At every later row both k=0 and k=n are included.",
+      "clause": "row-domain",
+      "conclusion": "The target row polynomial ranges through all permitted columns of each nonnegative row, preserving both endpoints.",
+      "definitions": "The t and T functions accept natural indices, and the row polynomial evaluates T only for k in Finset.range (n + 1).",
+      "dependencies": "The row uses natural numbers and finite range enumeration from Mathlib, with ordinary natural binomial coefficients.",
+      "hypotheses": "A027170 specifies the triangular domain 0 <= k <= n and n >= 0. This is a domain restriction on row usage.",
+      "nonvacuity": "Every natural n admits k=0, and Finset.range (n + 1) is nonempty for every such n.",
+      "quantifiers": "The source row has two integer indices, n at least zero and k between zero and n inclusive. Natural indices represent these exactly on the row.",
+      "scope_and_credit": "The definition of the four-diamondized array is due to Kimberling in A027170 revision 32, as quoted in the registered source note at line 28.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=k=0 the four terms evaluate to 2, 1, 1 and 1, giving t(0,0)=5. Endpoint columns use the same formula.",
+      "clause": "binomial-row-t",
+      "conclusion": "The four terms in the frozen displayed definition of t have the same arguments and plus signs as the Lean definition.",
+      "definitions": "Nat.choose arguments are exactly (n+2,k+1), (n+1,k), (n+1,k+1), and (n,k), added in the source order.",
+      "dependencies": "The definition uses only Nat.choose and natural addition, with no assumed property of the sequence.",
+      "hypotheses": "The triangular row domain ensures all the upper and lower binomial arguments are natural numbers and k does not exceed n.",
+      "nonvacuity": "The source formula defines t at every permitted pair through four total natural binomial operations.",
+      "quantifiers": "For each permitted pair of integer indices n and k, the four binomial coefficients define one natural value t(n,k).",
+      "scope_and_credit": "A027170 revision 32 Step 1, quoted exactly in the registered source note line 28, supplies these four binomial terms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fixed anchor is t(0,0)=5, so T(0,0)=1. Natural subtraction outside the row domain cannot affect a valid row.",
+      "clause": "adjusted-row-T",
+      "conclusion": "The source relation T(n,k)=t(n,k)-t(0,0)+1 is preserved, and natural subtraction agrees with ordinary subtraction on that domain.",
+      "definitions": "Lean defines natural subtraction of t(0,0) from t(n,k), followed by addition of one, exactly as the frozen assumption specifies.",
+      "dependencies": "This definition uses the preceding t definition and natural subtraction and addition. Its type is explicitly ℕ.",
+      "hypotheses": "On the triangular domain t(n,k) is at least 5: the first choose is at least n+2 and each other choose is at least 1.",
+      "nonvacuity": "At least one entry exists in every row, and the adjustment adds one to a natural value.",
+      "quantifiers": "For each pair in the triangular domain, T is obtained from the same value t(n,k) and fixed anchor t(0,0).",
+      "scope_and_credit": "A027170 revision 32 Step 2 supplies the subtraction and the final +1. The frozen assumptions state the natural subtraction convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=0 the polynomial has only its constant term. For n≥1 the maximum permitted exponent is n and the sum includes it.",
+      "clause": "row-polynomial",
+      "conclusion": "The finite sum in Polynomial ℕ is exactly the ordinary row generating polynomial in the COMMENTS definition.",
+      "definitions": "Polynomial.C embeds the natural row value T(n,k) as a constant and Polynomial.X ^ k provides the stated monomial.",
+      "dependencies": "This construction depends on T, Finset.range, Polynomial.C, Polynomial.X and finite summation in Mathlib.",
+      "hypotheses": "The source uses the triangular row domain and nonnegative coefficients. The finite range enforces the included endpoints.",
+      "nonvacuity": "Each summand is well defined, and the polynomial exists for every permitted index without an additional hypothesis.",
+      "quantifiers": "For each nonnegative row n, the polynomial contains one summand for each natural k from zero through n.",
+      "scope_and_credit": "Mathar’s A027182 COMMENTS contribution dated May 6, 2026 defines the generating function of Kimberling’s row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source sequence begins at a_1; the Lean extension a_0=1 is outside the published range and is never used under the target guard.",
+      "clause": "central-coefficient",
+      "conclusion": "The defining coefficient extraction is a_n=[X^n]g_n(X)^2. It represents the self-convolution specified in COMMENTS.",
+      "definitions": "The expression (matharA027182_g n ^ 2).coeff n squares the row polynomial and selects the coefficient of X to power n.",
+      "dependencies": "The definition depends on the row polynomial and the standard multiplication, power and coefficient operations in Polynomial ℕ.",
+      "hypotheses": "The sequence starts at one in OFFSET. Lean extends a to zero and the recurrence guard prevents index zero from entering its target.",
+      "nonvacuity": "The source lists positive initial data 18, 150, 820, 3726, 15492. The coefficient definition determines values for all rows.",
+      "quantifiers": "For each published sequence index n≥1, the central coefficient is taken from that same row n after squaring its polynomial.",
+      "scope_and_credit": "Kimberling is the sequence author in A027182 AUTHOR. Mathar supplied the generating polynomial and coefficient formula in COMMENTS on May 6, 2026.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=6 the smallest index n−5 is 1. For any n≥6 all the subtractions agree with ordinary integer differences.",
+      "clause": "recurrence-domain-and-arithmetic",
+      "conclusion": "The frozen assumption of integer arithmetic is met: negative coefficients and the signed forcing term remain in ℤ.",
+      "definitions": "All occurrences of a use natural indices and the recurrence casts those values and n to ℤ before the signed arithmetic.",
+      "dependencies": "The guard and integer casts use standard natural and integer arithmetic. The a definition supplies each evaluated term.",
+      "hypotheses": "The source starts at offset 1 and the recurrence reads lag 5, so n≥6 is the necessary range for all six published entries.",
+      "nonvacuity": "There are infinitely many admissible indices, starting with n=6, with no additional algebraic or numerical premise.",
+      "quantifiers": "The target quantifies over every natural n with 6 ≤ n. The integer statement with n≥6 is the same domain of indices.",
+      "scope_and_credit": "The lower bound follows from A027182 OFFSET 1,1 and the largest lag in Mathar’s FORMULA. The archive states this boundary explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=6 the recurrence starts with the six source indices one through six. No recurrence below the published range is required.",
+      "clause": "six-term-recurrence",
+      "conclusion": "Coefficients at lags 0 through 5 are 2(n+2), −17n−23, 47n+36, 2(−22n−17), 4(−n+20), 8(2n−9). The affine term is 24(12n−47), and the entire sum equals zero.",
+      "definitions": "Each sequence evaluation uses the fixed central-coefficient function a. The six coefficients and affine term are interpreted in ℤ.",
+      "dependencies": "Only the earlier definitions and usual integer arithmetic occur in the target. The fixed Trureturing result has the identical proposition after unfolding the renamed definitions.",
+      "hypotheses": "The only premise is the published index bound ensuring all lagged terms lie at positive indices. Definitions already fix the sequence.",
+      "nonvacuity": "The fixed formula gives concrete a_n for all n≥1 and the leading coefficient 2(n+2) is positive throughout the guarded range.",
+      "quantifiers": "The recurrence is a single universally quantified equality for every integer n≥6, which Lean encodes as ∀ n : ℕ, 6 ≤ n → equality.",
+      "scope_and_credit": "A027182 revision 8 FORMULA line 241 labels the explicit polynomial-coefficient recurrence Conjecture, signed R. J. Mathar on May 6, 2026. The later Trureturing result proves this whole assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "030d79e6b456d42fb63ef551fc3464d20031da9a60510b40733dd34c9db486a0",
+  "repository": "lean4human/L4H-20261210-152106-5BA4-oeis-a027182-mathar-self-convolution-recurrence",
+  "reviewer_operation": "site-review-x7q1AQYHKXj6FcZpN1mC4Z6lWiOXX7m-az0l922xy5Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS A027182 revision 8 entry supplies exactly one explicit conjecture in FORMULA, with the six coefficients and affine forcing term. COMMENTS defines the central coefficient of the squared row polynomial and refers to A027170 revision 32, whose two defining steps and triangular domain are quoted in the registered source note. OFFSET gives 1,1, hence a recurrence using the fifth lag begins at six. The frozen README and Lean target retain every one of these obligations. The source EXAMPLE contains an arithmetic typo at a(2), where the expression and sequence data give 150. The explicit recurrence is unaffected. The archive identifies further research directions and an extended index convention, while the cited theorem and this target concern the published recurrence.",
+  "source_digest": "15571a78a9938be6c25719553bf2e5bec1076db3863d2a0ceb7747c2525e1afc",
+  "target_id": "proposition"
+}
