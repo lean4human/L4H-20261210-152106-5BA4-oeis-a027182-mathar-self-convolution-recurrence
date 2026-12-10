@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For integers $n\\ge 0$ and $0\\le k\\le n$, define the four-diamondized Pascal array of OEIS A027170 by",
+      "id": "row-domain",
+      "lean_fragment": "def matharA027182_t (n k : ℕ) : ℕ :=\n  Nat.choose (n + 2) (k + 1) + Nat.choose (n + 1) k +\n    Nat.choose (n + 1) (k + 1) + Nat.choose n k\n\ndef matharA027182_T (n k : ℕ) : ℕ :=\n  matharA027182_t n k - matharA027182_t 0 0 + 1\n\nnoncomputable def matharA027182_g (n : ℕ) : Polynomial ℕ :=\n  ∑ k ∈ Finset.range (n + 1), Polynomial.C (matharA027182_T n k) * Polynomial.X ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "t(n,k)&=\\binom{n+2}{k+1}+\\binom{n+1}{k}+\\binom{n+1}{k+1}+\\binom{n}{k},\\\\",
+      "id": "binomial-row-t",
+      "lean_fragment": "def matharA027182_t (n k : ℕ) : ℕ :=\n  Nat.choose (n + 2) (k + 1) + Nat.choose (n + 1) k +\n    Nat.choose (n + 1) (k + 1) + Nat.choose n k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n,k)&=t(n,k)-t(0,0)+1.",
+      "id": "adjusted-row-T",
+      "lean_fragment": "def matharA027182_T (n k : ℕ) : ℕ :=\n  matharA027182_t n k - matharA027182_t 0 0 + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "g_n(X)=\\sum_{k=0}^{n}T(n,k)X^k\\in\\mathbb N[X],",
+      "id": "row-polynomial",
+      "lean_fragment": "noncomputable def matharA027182_g (n : ℕ) : Polynomial ℕ :=\n  ∑ k ∈ Finset.range (n + 1), Polynomial.C (matharA027182_T n k) * Polynomial.X ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\ge 1$, take the central coefficient of the square of the row polynomial to obtain the self-convolution sequence of OEIS A027182.\n$$\ng_n(X)=\\sum_{k=0}^{n}T(n,k)X^k\\in\\mathbb N[X],\n\\qquad a_n=[X^n]\\,g_n(X)^2.\n$$",
+      "id": "central-coefficient",
+      "lean_fragment": "noncomputable def matharA027182_a (n : ℕ) : ℕ :=\n  (matharA027182_g n ^ 2).coeff n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The row entries use natural-number subtraction. The recurrence is an equality in $\\mathbb Z$. The sequence starts at $n=1$, so all six terms are in its published range for $n\\ge 6$.",
+      "id": "recurrence-domain-and-arithmetic",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 6 ≤ n →\n    2 * ((n : ℤ) + 2) * (matharA027182_a n : ℤ)\n      + (-17 * (n : ℤ) - 23) * (matharA027182_a (n - 1) : ℤ)\n      + (47 * (n : ℤ) + 36) * (matharA027182_a (n - 2) : ℤ)\n      + 2 * (-22 * (n : ℤ) - 17) * (matharA027182_a (n - 3) : ℤ)\n      + 4 * (-(n : ℤ) + 20) * (matharA027182_a (n - 4) : ℤ)\n      + 8 * (2 * (n : ℤ) - 9) * (matharA027182_a (n - 5) : ℤ)\n      + 24 * (12 * (n : ℤ) - 47) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 6$,\n$$\n\\begin{aligned}\n&2(n+2)a_n+(-17n-23)a_{n-1}+(47n+36)a_{n-2}\\\\\n&\\quad+2(-22n-17)a_{n-3}+4(-n+20)a_{n-4}\\\\\n&\\quad+8(2n-9)a_{n-5}+24(12n-47)=0.\n\\end{aligned}\n$$",
+      "id": "six-term-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 6 ≤ n →\n    2 * ((n : ℤ) + 2) * (matharA027182_a n : ℤ)\n      + (-17 * (n : ℤ) - 23) * (matharA027182_a (n - 1) : ℤ)\n      + (47 * (n : ℤ) + 36) * (matharA027182_a (n - 2) : ℤ)\n      + 2 * (-22 * (n : ℤ) - 17) * (matharA027182_a (n - 3) : ℤ)\n      + 4 * (-(n : ℤ) + 20) * (matharA027182_a (n - 4) : ℤ)\n      + 8 * (2 * (n : ℤ) - 9) * (matharA027182_a (n - 5) : ℤ)\n      + 24 * (12 * (n : ℤ) - 47) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-48b3b03569af8bd975cb87e2da029cfc5d31bed1",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formalizes the explicit recurrence over the entire published index range, with integer arithmetic and the literal natural-coefficient polynomial definition. The fixed Trureturing declaration proves this proposition.",
+      "credit": "Clark Kimberling supplied A027170 and A027182. R. J. Mathar gave the coefficient definition and proposed the recurrence on May 6, 2026. Trureturing contributors proved the recurrence in MatharA027182SelfConvolution.result.",
+      "motivation": "The central coefficient of the square of each four-diamondized Pascal row generates OEIS A027182. A polynomial-coefficient recurrence would determine subsequent entries from the first five entries.",
+      "statement": "For integers $n\\ge 0$ and $0\\le k\\le n$, define the four-diamondized Pascal array of OEIS A027170 by\n$$\n\\begin{aligned}\nt(n,k)&=\\binom{n+2}{k+1}+\\binom{n+1}{k}+\\binom{n+1}{k+1}+\\binom{n}{k},\\\\\nT(n,k)&=t(n,k)-t(0,0)+1.\n\\end{aligned}\n$$\nFor each $n\\ge 1$, take the central coefficient of the square of the row polynomial to obtain the self-convolution sequence of OEIS A027182.\n$$\ng_n(X)=\\sum_{k=0}^{n}T(n,k)X^k\\in\\mathbb N[X],\n\\qquad a_n=[X^n]\\,g_n(X)^2.\n$$\nProve that for every integer $n\\ge 6$,\n$$\n\\begin{aligned}\n&2(n+2)a_n+(-17n-23)a_{n-1}+(47n+36)a_{n-2}\\\\\n&\\quad+2(-22n-17)a_{n-3}+4(-n+20)a_{n-4}\\\\\n&\\quad+8(2n-9)a_{n-5}+24(12n-47)=0.\n\\end{aligned}\n$$",
+      "title": "Mathar’s recurrence conjecture for the self-convolution of four-diamondized Pascal rows"
+    },
+    "zh": {
+      "contribution": "冻结目标按原数列公开下标范围形式化显式六项递推，保留自然数系数多项式及整数递推运算。固定的 Trureturing 声明证明了这一命题。",
+      "credit": "Clark Kimberling 给出 A027170 数组及 A027182 数列。R. J. Mathar 于 2026 年 5 月 6 日给出系数定义并提出递推猜想。Trureturing 贡献者的 MatharA027182SelfConvolution.result 给出完整证明。",
+      "motivation": "OEIS A027182 收录帕斯卡三角形四菱形化数组各行多项式平方的中心系数。多项式系数递推可用前五项确定后续数列项。",
+      "statement": "对整数 $n\\ge 0$ 和 $0\\le k\\le n$，定义 OEIS A027170 给出的帕斯卡三角形四菱形化数组\n$$\n\\begin{aligned}\nt(n,k)&=\\binom{n+2}{k+1}+\\binom{n+1}{k}+\\binom{n+1}{k+1}+\\binom{n}{k},\\\\\nT(n,k)&=t(n,k)-t(0,0)+1.\n\\end{aligned}\n$$\n对每个 $n\\ge 1$，取第 $n$ 行多项式平方的中心系数，得到 OEIS A027182 的自卷积数列。\n$$\ng_n(X)=\\sum_{k=0}^{n}T(n,k)X^k\\in\\mathbb N[X],\n\\qquad a_n=[X^n]\\,g_n(X)^2.\n$$\n证明对每个整数 $n\\ge 6$，都有\n$$\n\\begin{aligned}\n&2(n+2)a_n+(-17n-23)a_{n-1}+(47n+36)a_{n-2}\\\\\n&\\quad+2(-22n-17)a_{n-3}+4(-n+20)a_{n-4}\\\\\n&\\quad+8(2n-9)a_{n-5}+24(12n-47)=0.\n\\end{aligned}\n$$",
+      "title": "Mathar 关于四菱形化帕斯卡三角形各行自卷积的递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-152106-5BA4-oeis-a027182-mathar-self-convolution-recurrence",
+  "review_scope": {
+    "boundary_cases": "A row at zero is defined, and a(0)=1 is a total extension. The original sequence begins at one. The lower guard six ensures n−5≥1, so truncation of natural index subtraction has no effect.",
+    "correspondence": {
+      "conclusion": "The equality to zero retains all six signed coefficients, their corresponding lags and the affine forcing term, with each natural value cast to the integers.",
+      "correspondence": "The exact frozen manuscript expressions and Lean fragments are aligned by seven source clauses. The same definitions and guard occur in the known fixed upstream claim.",
+      "definitions": "The four binomial terms, normalized entry T, inclusive polynomial sum and central coefficient of the square are preserved literally in the Lean definitions.",
+      "hypotheses": "Natural row and column indices encode the triangular integer domain. The recurrence requires n≥6, which follows from the sequence offset 1 and the maximum lag 5.",
+      "reviewer": "site-review-x7q1AQYHKXj6FcZpN1mC4Z6lWiOXX7m-az0l922xy5Y",
+      "scope": "The source conjecture specifies the explicit recurrence. This target formalizes that recurrence, which supplies the D-finiteness content for the sequence. The separately mentioned minimal order, parameterized families and API integration are later archive follow-up directions.",
+      "source_statement": "OEIS A027182 revision 8, FORMULA line 241, gives the recurrence conjecture dated May 6, 2026. COMMENTS line 200 and OFFSET line 184 define the sequence and its range. A027170 revision 32 defines the array."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses Nat.choose, finite sums and Polynomial operations. It has no dependency on the truth of the conjecture. The cited proof imports the fixed Trureturing module.",
+    "domains": "Use natural numbers for row and column indices and coefficients of g, with ℤ for the signed recurrence. Finset.range (n + 1) includes both row endpoints.",
+    "nonvacuity": "Every n≥6 is a permitted index of the fixed sequence. The row construction is total and the leading coefficient is nonzero for every such n.",
+    "preparer": "site-publication-48b3b03569af8bd975cb87e2da029cfc5d31bed1",
+    "reviewer": "site-review-x7q1AQYHKXj6FcZpN1mC4Z6lWiOXX7m-az0l922xy5Y",
+    "source_sha256": "15571a78a9938be6c25719553bf2e5bec1076db3863d2a0ceb7747c2525e1afc",
+    "target_digest": "d2e4ac0cd71ffd478d085c342c6019fb6f72bc5e874e5357f5310152ee3d40c3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "A027182, revision 8, FORMULA, the line beginning “Conjecture: D-finite with recurrence” and signed R. J. Mathar on May 6, 2026. COMMENTS defines the central coefficient of the squared row polynomial. OFFSET starts the sequence at 1.",
+    "path": "README.md",
+    "prior_credit": "Clark Kimberling supplied the array and the self-convolution sequence. R. J. Mathar specified the row polynomial and proposed the recurrence. The Trureturing declaration MatharA027182SelfConvolution.result proves it for every natural index $n\\ge 6$.",
+    "revision": "48b3b03569af8bd975cb87e2da029cfc5d31bed1",
+    "sha256": "15571a78a9938be6c25719553bf2e5bec1076db3863d2a0ceb7747c2525e1afc"
+  },
+  "source_digest": "15571a78a9938be6c25719553bf2e5bec1076db3863d2a0ceb7747c2525e1afc",
+  "sources": {
+    "README.md": {
+      "sha256": "15571a78a9938be6c25719553bf2e5bec1076db3863d2a0ceb7747c2525e1afc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef matharA027182_t (n k : ℕ) : ℕ :=\n  Nat.choose (n + 2) (k + 1) + Nat.choose (n + 1) k +\n    Nat.choose (n + 1) (k + 1) + Nat.choose n k\n\ndef matharA027182_T (n k : ℕ) : ℕ :=\n  matharA027182_t n k - matharA027182_t 0 0 + 1\n\nnoncomputable def matharA027182_g (n : ℕ) : Polynomial ℕ :=\n  ∑ k ∈ Finset.range (n + 1), Polynomial.C (matharA027182_T n k) * Polynomial.X ^ k\n\nnoncomputable def matharA027182_a (n : ℕ) : ℕ :=\n  (matharA027182_g n ^ 2).coeff n\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 6 ≤ n →\n    2 * ((n : ℤ) + 2) * (matharA027182_a n : ℤ)\n      + (-17 * (n : ℤ) - 23) * (matharA027182_a (n - 1) : ℤ)\n      + (47 * (n : ℤ) + 36) * (matharA027182_a (n - 2) : ℤ)\n      + 2 * (-22 * (n : ℤ) - 17) * (matharA027182_a (n - 3) : ℤ)\n      + 4 * (-(n : ℤ) + 20) * (matharA027182_a (n - 4) : ℤ)\n      + 8 * (2 * (n : ℤ) - 9) * (matharA027182_a (n - 5) : ℤ)\n      + 24 * (12 * (n : ℤ) - 47) = 0\n",
+    "state": "preparing",
+    "target_digest": "d2e4ac0cd71ffd478d085c342c6019fb6f72bc5e874e5357f5310152ee3d40c3"
+  },
+  "target_id": "proposition"
+}
